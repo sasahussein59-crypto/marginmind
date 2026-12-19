@@ -1,0 +1,825 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <title>MarginMind AI – Design Prototype</title>
+    <meta
+      name="claude:search"
+      content="Interactive design prototype of MarginMind AI, a bilingual Arabic/English business intelligence platform. Twelve screens with mock data: dashboard, upload and mapping, data quality, profit leakage, EDA, insights, executive report, forecast, scenario simulator, audit log, roles, evaluation. Looks like a modern analytics SaaS dashboard."
+    />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg: #f4f6fb;
+        --card: #fff;
+        --tx: #18203a;
+        --mu: #6b7490;
+        --bd: #e4e8f2;
+        --pr: #5b4bff;
+        --pr2: #8a7dff;
+        --ok: #12b886;
+        --wn: #f59f00;
+        --er: #f03e3e;
+        --sh: 0 6px 24px rgba(40, 50, 110, 0.08);
+        box-sizing: border-box;
+        padding-top: env(safe-area-inset-top, 0px);
+        padding-bottom: env(safe-area-inset-bottom, 0px);
+      }
+      @media (prefers-color-scheme: dark) {
+        :root:not([data-theme="light"]) {
+          --bg: #0e1222;
+          --card: #171c32;
+          --tx: #e8ebf8;
+          --mu: #8e97b8;
+          --bd: #262c4a;
+          --sh: 0 6px 24px rgba(0, 0, 0, 0.35);
+        }
+      }
+      :root[data-theme="dark"] {
+        --bg: #0e1222;
+        --card: #171c32;
+        --tx: #e8ebf8;
+        --mu: #8e97b8;
+        --bd: #262c4a;
+        --sh: 0 6px 24px rgba(0, 0, 0, 0.35);
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html {
+        scroll-padding-top: env(safe-area-inset-top, 0px);
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--tx);
+        font-family:
+          Cairo,
+          Segoe UI,
+          Tahoma,
+          sans-serif;
+        font-size: 14px;
+      }
+      body::before {
+        content: "";
+        position: fixed;
+        inset: 0 0 auto;
+        height: env(safe-area-inset-top, 0px);
+        background: var(--card);
+        z-index: 30;
+      }
+      #app {
+        display: flex;
+        min-height: 100vh;
+      }
+      nav {
+        width: 230px;
+        background: var(--card);
+        border-inline-end: 1px solid var(--bd);
+        padding: 16px 10px;
+        position: sticky;
+        top: env(safe-area-inset-top, 0px);
+        height: 100vh;
+        overflow: auto;
+        flex-shrink: 0;
+      }
+      .logo {
+        font-weight: 800;
+        font-size: 18px;
+        padding: 6px 10px 14px;
+        background: linear-gradient(90deg, var(--pr), #e64980);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+      }
+      nav a {
+        display: block;
+        padding: 9px 12px;
+        border-radius: 10px;
+        color: var(--mu);
+        cursor: pointer;
+        margin: 2px 0;
+        font-weight: 600;
+      }
+      nav a:hover {
+        background: var(--bg);
+      }
+      nav a.on {
+        background: linear-gradient(90deg, var(--pr), var(--pr2));
+        color: #fff;
+      }
+      main {
+        flex: 1;
+        min-width: 0;
+        padding: 18px 22px;
+      }
+      .top {
+        display: flex;
+        gap: 10px;
+        align-items: center;
+        flex-wrap: wrap;
+        margin-bottom: 16px;
+      }
+      .top h1 {
+        margin: 0;
+        font-size: 22px;
+        flex: 1;
+      }
+      .btn {
+        border: 1px solid var(--bd);
+        background: var(--card);
+        color: var(--tx);
+        padding: 7px 14px;
+        border-radius: 10px;
+        cursor: pointer;
+        font: inherit;
+        font-weight: 600;
+      }
+      .btn.p {
+        background: var(--pr);
+        color: #fff;
+        border: 0;
+      }
+      .btn.g {
+        background: var(--ok);
+        color: #fff;
+        border: 0;
+      }
+      .btn.r {
+        background: var(--er);
+        color: #fff;
+        border: 0;
+      }
+      select,
+      input[type="range"] {
+        font: inherit;
+        color: var(--tx);
+        background: var(--card);
+        border: 1px solid var(--bd);
+        border-radius: 10px;
+        padding: 6px 10px;
+      }
+      input[type="range"] {
+        padding: 0;
+        width: 100%;
+        accent-color: var(--pr);
+      }
+      .g4 {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 14px;
+        margin-bottom: 14px;
+      }
+      .g2 {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+        gap: 14px;
+        margin-bottom: 14px;
+      }
+      .c {
+        background: var(--card);
+        border: 1px solid var(--bd);
+        border-radius: 16px;
+        padding: 16px;
+        box-shadow: var(--sh);
+      }
+      .c h3 {
+        margin: 0 0 10px;
+        font-size: 15px;
+      }
+      .k {
+        cursor: pointer;
+        transition: 0.2s;
+        position: relative;
+        overflow: hidden;
+      }
+      .k:hover {
+        transform: translateY(-3px);
+        border-color: var(--pr);
+      }
+      .k small {
+        color: var(--mu);
+      }
+      .k b {
+        display: block;
+        font-size: 26px;
+        margin: 4px 0;
+      }
+      .k::after {
+        content: "";
+        position: absolute;
+        inset-inline-end: -20px;
+        top: -20px;
+        width: 80px;
+        height: 80px;
+        border-radius: 50%;
+        background: var(--pr);
+        opacity: 0.08;
+      }
+      .up {
+        color: var(--ok);
+        font-weight: 700;
+      }
+      .dn {
+        color: var(--er);
+        font-weight: 700;
+      }
+      .bd {
+        display: inline-block;
+        padding: 2px 10px;
+        border-radius: 20px;
+        font-size: 12px;
+        font-weight: 700;
+      }
+      .hi {
+        background: #12b88622;
+        color: var(--ok);
+      }
+      .me {
+        background: #f59f0022;
+        color: var(--wn);
+      }
+      .lo {
+        background: #f03e3e22;
+        color: var(--er);
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+      }
+      th,
+      td {
+        padding: 9px 8px;
+        text-align: start;
+        border-bottom: 1px solid var(--bd);
+      }
+      th {
+        color: var(--mu);
+        font-size: 12px;
+      }
+      tr.cl {
+        cursor: pointer;
+      }
+      tr.cl:hover {
+        background: var(--bg);
+      }
+      .sc {
+        overflow-x: auto;
+      }
+      .tabs {
+        display: flex;
+        gap: 6px;
+        margin-bottom: 12px;
+        flex-wrap: wrap;
+      }
+      .tabs .btn.on {
+        background: var(--pr);
+        color: #fff;
+        border: 0;
+      }
+      .bar {
+        height: 8px;
+        border-radius: 8px;
+        background: var(--bd);
+        overflow: hidden;
+      }
+      .bar i {
+        display: block;
+        height: 100%;
+        background: linear-gradient(90deg, var(--pr), var(--pr2));
+      }
+      .drop {
+        border: 2px dashed var(--pr2);
+        border-radius: 16px;
+        padding: 30px;
+        text-align: center;
+        color: var(--mu);
+        background: linear-gradient(135deg, #5b4bff10, #e6498010);
+      }
+      #dr {
+        position: fixed;
+        top: 0;
+        bottom: 0;
+        inset-inline-end: 0;
+        width: min(480px, 100%);
+        background: var(--card);
+        border-inline-start: 1px solid var(--bd);
+        box-shadow: -10px 0 40px rgba(0, 0, 0, 0.2);
+        padding: calc(18px + env(safe-area-inset-top, 0px)) 18px 18px;
+        z-index: 50;
+        overflow: auto;
+        transform: translateX(110%);
+        transition: 0.3s;
+      }
+      [dir="rtl"] #dr {
+        transform: translateX(-110%);
+      }
+      #dr.o {
+        transform: none !important;
+      }
+      .ov {
+        position: fixed;
+        inset: 0;
+        background: #0008;
+        z-index: 40;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 16px;
+      }
+      .lg {
+        max-width: 380px;
+        text-align: center;
+      }
+      .lg .btn {
+        display: block;
+        width: 100%;
+        margin: 8px 0;
+      }
+      .st {
+        border-inline-start: 4px solid var(--pr);
+        padding-inline-start: 12px;
+        margin: 10px 0;
+      }
+      .hy {
+        border: 1px solid var(--bd);
+        border-radius: 12px;
+        padding: 10px;
+        margin: 8px 0;
+      }
+      @media (max-width: 760px) {
+        #app {
+          display: block;
+        }
+        nav {
+          width: 100%;
+          height: auto;
+          position: static;
+          display: flex;
+          overflow: auto;
+          gap: 4px;
+        }
+        nav .logo {
+          display: none;
+        }
+        nav a {
+          white-space: nowrap;
+        }
+        main {
+          padding: 14px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div id="app"></div>
+    <div id="dr"></div>
+    <div id="lgn"></div>
+    <script>
+      let S = {
+        l: "ar",
+        p: "dash",
+        role: null,
+        f: [0, 0, 0],
+        lk: 0,
+        fc: 0,
+        sc: 0,
+        qs: {},
+        th: null,
+      };
+      const t = (a, e) => (S.l == "ar" ? a : e),
+        $ = (n) => Math.round(n).toLocaleString("en-US");
+      const M = [
+        "Jan",
+        "Feb",
+        "Mar",
+        "Apr",
+        "May",
+        "Jun",
+        "Jul",
+        "Aug",
+        "Sep",
+        "Oct",
+        "Nov",
+        "Dec",
+      ];
+      const rev = [310, 330, 345, 360, 352, 380, 402, 398, 421, 440, 455, 480],
+        pf = [41, 43, 44, 47, 44, 48, 50, 46, 52, 53, 55, 59];
+      const fac = [
+        [1, 0.6, 0.8],
+        [1, 0.45, 0.3, 0.25],
+        [1, 0.35, 0.28, 0.22, 0.15],
+      ];
+      const sk = () => (S.f[0] == 0 ? 1 : S.f[0] == 1 ? 0.5 : 0.25),
+        ff = () =>
+          sk() *
+          [1, 0.45, 0.35, 0.2][S.f[1]] *
+          [1, 0.3, 0.22, 0.18, 0.12][S.f[2]] *
+          (S.f[1] + S.f[2] == 0 ? 1 : 2.2);
+      function line(a, b, w = 520, h = 170, band) {
+        const mx = Math.max(...a, ...(b || [])) * 1.1,
+          st = w / (a.length - 1),
+          P = (v) =>
+            v.map(
+              (x, i) =>
+                (i * st).toFixed(1) + "," + (h - (x / mx) * h).toFixed(1),
+            );
+        let s = `<svg viewBox="0 0 ${w} ${h + 4}" style="width:100%"><defs><linearGradient id="gg" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#5b4bff" stop-opacity=".35"/><stop offset="1" stop-color="#5b4bff" stop-opacity="0"/></linearGradient></defs>`;
+        if (band)
+          s += `<polygon points="${P(band[0]).join(" ")} ${P(band[1]).reverse().join(" ")}" fill="#e64980" opacity=".15"/>`;
+        s += `<polygon points="0,${h} ${P(a).join(" ")} ${w},${h}" fill="url(#gg)"/><polyline points="${P(a).join(" ")}" fill="none" stroke="#5b4bff" stroke-width="3"/>`;
+        if (b)
+          s += `<polyline points="${P(b).join(" ")}" fill="none" stroke="#e64980" stroke-width="2.5" stroke-dasharray="${band ? "6 4" : "0"}"/>`;
+        return s + "</svg>";
+      }
+      function bars(a, l, col = "#5b4bff") {
+        const m = Math.max(...a.map(Math.abs));
+        return `<div style="display:flex;gap:8px;align-items:flex-end;height:150px">${a.map((v, i) => `<div style="flex:1;text-align:center;font-size:11px;color:var(--mu)"><div style="height:${(Math.abs(v) / m) * 110}px;background:${v < 0 ? "var(--er)" : col};border-radius:8px 8px 0 0;opacity:.9"></div>${v}<br>${l[i]}</div>`).join("")}</div>`;
+      }
+      const badge = (c) =>
+        `<span class="bd ${c}">${{ hi: t("عالية", "High"), me: t("متوسطة", "Medium"), lo: t("منخفضة", "Low") }[c]}</span>`;
+      const dl = (v, u = 1) =>
+        `<span class="${v * u >= 0 ? "up" : "dn"}">${v >= 0 ? "▲" : "▼"} ${Math.abs(v)}%</span>`;
+      function ev(title) {
+        S.ev = title;
+        const d = document.getElementById("dr");
+        d.className = "o";
+        d.innerHTML = `<div style="display:flex;align-items:center"><h2 style="flex:1;margin:0;font-size:17px">🔎 ${title}</h2><button class="btn" onclick="dr0()">✕</button></div>
+<p style="color:var(--mu)">${t("سلسلة الدليل: الداتا ← الحساب ← النتيجة", "Evidence chain: data → calculation → result")}</p>
+<div class="tabs">${["Numbers", "Table", "Chart", "Steps"].map((x, i) => `<button class="btn ${i == (S.et || 0) ? "on" : ""}" onclick="S.et=${i};ev(S.ev)">${[t("الأرقام", "Numbers"), t("الجدول", "Table"), t("الرسم", "Chart"), t("خطوات الحساب", "Calculation")][i]}</button>`).join("")}</div>${
+          [
+            `<div class="g4" style="grid-template-columns:1fr 1fr"><div class="c"><small>${t("القيمة", "Value")}</small><b style="font-size:22px;display:block">${$(rev[11] * 1000)}</b></div><div class="c"><small>${t("عدد السجلات", "Rows used")}</small><b style="font-size:22px;display:block">18,420</b></div></div><p>${t("المصدر: sales_2025.xlsx، الأعمدة: quantity × unit_price", "Source: sales_2025.xlsx, columns quantity × unit_price")}</p>`,
+            `<div class="sc"><table><tr><th>Invoice</th><th>${t("المنتج", "Product")}</th><th>${t("القيمة", "Amount")}</th></tr>${[
+              ["INV-1042", "Cable X", 1250],
+              ["INV-1043", "Router Z", 3400],
+              ["INV-1051", "Cable X", 1250],
+              ["INV-1060", "Hub Q", 890],
+            ]
+              .map(
+                (r) =>
+                  `<tr><td>${r[0]}</td><td>${r[1]}</td><td>${$(r[2])}</td></tr>`,
+              )
+              .join("")}</table></div>`,
+            line(rev, pf),
+            `<div class="st"><b>1.</b> revenue = Σ quantity × unit_price</div><div class="st"><b>2.</b> cost = Σ quantity × unit_cost</div><div class="st"><b>3.</b> margin = (revenue − cost) / revenue</div><p style="color:var(--mu)">${t("كل الحسابات في Python، والـ LLM لا يحسب أي رقم.", "All math runs in Python; the LLM never computes numbers.")}</p>`,
+          ][S.et || 0]
+        }`;
+      }
+      function dr0() {
+        document.getElementById("dr").className = "";
+        S.et = 0;
+      }
+      const H = {
+        dash() {
+          const f = ff(),
+            K = [
+              [t("الإيرادات", "Revenue"), 4820 * f, "K", 8.4],
+              [t("صافي الربح", "Net Profit"), 612 * f, "K", 5.1],
+              [t("هامش الربح", "Profit Margin"), 12.7, "%", -1.2],
+              [t("المصروفات", "Expenses"), 4208 * f, "K", 9.3],
+            ];
+          const br = ["Cairo", "Alexandria", "Giza"],
+            pr = [
+              ["Router Z", 34, "hi"],
+              ["Cable X", 22, "me"],
+              ["Hub Q", 9, "lo"],
+              ["Switch P", 18, "me"],
+              ["Dock W", 27, "hi"],
+            ];
+          return `<div class="top"><h1>${t("لوحة الإدارة التنفيذية", "Executive Dashboard")}</h1>${[
+            "p",
+            "b",
+            "pr",
+          ]
+            .map(
+              (x, i) =>
+                `<select onchange="S.f[${i}]=+this.value;go()">${[
+                  [
+                    t("كل الفترات", "All periods"),
+                    t("آخر 6 شهور", "Last 6 months"),
+                    t("آخر 3 شهور", "Last 3 months"),
+                  ],
+                  [t("كل الفروع", "All branches"), ...br],
+                  [t("كل المنتجات", "All products"), ...pr.map((p) => p[0])],
+                ][i]
+                  .map(
+                    (o, j) =>
+                      `<option value="${j}" ${S.f[i] == j ? "selected" : ""}>${o}</option>`,
+                  )
+                  .join("")}</select>`,
+            )
+            .join("")}</div>
+<div class="g4">${K.map((k) => `<div class="c k" onclick="ev('${k[0]}')"><small>${k[0]}</small><b>${k[2] == "%" ? k[1] + "%" : $(k[1]) + "K"}</b>${dl(k[3], k[0] == K[3][0] ? -1 : 1)} <small>${t("عن الفترة السابقة", "vs previous")}</small></div>`).join("")}</div>
+<div class="g2"><div class="c"><h3>${t("الإيراد مقابل الربح", "Revenue vs Profit")}</h3>${line(
+            rev.map((x) => x * f),
+            pf.map((x) => x * f * 4),
+          )}<div style="display:flex;justify-content:space-between;color:var(--mu);font-size:11px"><span>${M[0]}</span><span>${M[11]}</span></div></div>
+<div class="c"><h3>${t("مقارنة الفروع", "Branch comparison")}</h3>${br.map((b, i) => `<div style="margin:12px 0"><div style="display:flex;justify-content:space-between"><b>${b}</b><span>${$([2100, 1650, 1070][i] * f)}K · ${[14.1, 12.3, 10.4][i]}%</span></div><div class="bar"><i style="width:${[100, 78, 51][i]}%"></i></div></div>`).join("")}</div></div>
+<div class="c"><h3>${t("المنتجات (اضغط للتفاصيل)", "Products (click to drill down)")}</h3><div class="sc"><table><tr><th>${t("المنتج", "Product")}</th><th>${t("الهامش %", "Margin %")}</th><th>${t("الحالة", "Status")}</th></tr>${pr.map((p) => `<tr class="cl" onclick="ev('${p[0]}')"><td>${p[0]}</td><td>${p[1]}%</td><td>${badge(p[2])}</td></tr>`).join("")}</table></div></div>`;
+        },
+        upload() {
+          const F = [
+              "date",
+              "invoice_id",
+              "product",
+              "branch",
+              "quantity",
+              "unit_price",
+              "unit_cost",
+              "discount",
+            ],
+            C = [
+              "تاريخ البيع",
+              "Inv_No",
+              "اسم الصنف",
+              "Branch",
+              "الكمية",
+              "Price",
+              "Cost",
+              "Disc%",
+            ];
+          return `<div class="top"><h1>${t("رفع الملف وربط الأعمدة", "Upload & Column Mapping")}</h1></div><div class="drop"><div style="font-size:42px">📂</div><b>${t("اسحب ملف CSV أو Excel هنا", "Drop a CSV or Excel file here")}</b><br>sales_2025.xlsx · 18,420 ${t("صف", "rows")} · 8 ${t("أعمدة", "columns")}</div>
+<div class="c" style="margin-top:14px"><h3>${t("ربط أعمدة ملفك بحقول النظام", "Map your columns to system fields")}</h3><div class="sc"><table><tr><th>${t("حقل النظام", "System field")}</th><th>${t("عمود ملفك", "Your column")}</th><th>${t("عينة", "Sample")}</th></tr>${F.map((x, i) => `<tr><td><b>${x}</b> ${i > 5 ? "" : '<span class="bd hi">' + t("مطلوب", "required") + "</span>"}</td><td><select>${C.map((c, j) => `<option ${i == j ? "selected" : ""}>${c}</option>`).join("")}</select></td><td style="color:var(--mu)">${["2025-03-01", "INV-1042", "Router Z", "Cairo", "12", "340", "265", "5"][i]}</td></tr>`).join("")}</table></div><button class="btn p" style="margin-top:12px" onclick="S.p='quality';go()">${t("متابعة لفحص الجودة ←", "Continue to quality check →")}</button></div>`;
+        },
+        quality() {
+          const I = [
+            [
+              "missing",
+              t("قيم مفقودة", "Missing values"),
+              124,
+              t("ملء الهامش بالوسيط", "Fill with median"),
+            ],
+            [
+              "dup",
+              t("تكرارات", "Duplicates"),
+              37,
+              t("حذف السجلات المكررة", "Drop duplicate rows"),
+            ],
+            [
+              "type",
+              t("اختلاف النوع", "Type mismatch"),
+              18,
+              t("تحويل النص إلى رقم", "Cast text to number"),
+            ],
+            [
+              "logic",
+              t("قيم غير منطقية", "Illogical values"),
+              9,
+              t("مراجعة يدوية: تكلفة > سعر", "Manual review: cost > price"),
+            ],
+          ];
+          return `<div class="top"><h1>${t("تقرير جودة البيانات", "Data Quality Report")}</h1></div><div class="g4">${I.map((i) => `<div class="c"><small>${i[1]}</small><b style="font-size:28px;display:block">${i[2]}</b></div>`).join("")}</div>
+<div class="c"><h3>${t("الحلول المقترحة (لا يتم تطبيق أي شيء قبل موافقتك)", "Suggested fixes (nothing is applied without your approval)")}</h3><div class="sc"><table>${I.map((i) => `<tr><td><b>${i[1]}</b><br><small style="color:var(--mu)">${i[3]}</small></td><td>${S.qs[i[0]] ? `<span class="bd ${S.qs[i[0]] == "a" ? "hi" : "lo"}">${S.qs[i[0]] == "a" ? t("تمت الموافقة", "Approved") : t("مرفوض", "Rejected")}</span>` : `<button class="btn" onclick="ev('${i[1]}')">${t("معاينة", "Preview")}</button> <button class="btn g" onclick="S.qs['${i[0]}']='a';go()">${t("موافقة", "Approve")}</button> <button class="btn r" onclick="S.qs['${i[0]}']='r';go()">${t("رفض", "Reject")}</button>`}</td></tr>`).join("")}</table></div></div>`;
+        },
+        leak() {
+          const T = [
+            t("فواتير مكررة", "Duplicate invoices"),
+            t("خصومات غير عادية", "Unusual discounts"),
+            t("تغير تكلفة الشراء", "Cost changes"),
+            t("هبوط الهامش", "Margin drops"),
+          ];
+          const D = [
+            [
+              ["INV-1042 / INV-1051", 12400, "hi"],
+              ["INV-2210 / INV-2219", 8100, "me"],
+              ["INV-3301 / INV-3302", 2300, "lo"],
+            ],
+            [
+              ["Cairo · Router Z · 35%", 21000, "hi"],
+              ["Giza · Hub Q · 28%", 9800, "me"],
+            ],
+            [
+              ["Supplier A · Cable X +18%", 33500, "hi"],
+              ["Supplier C · Dock W +9%", 7200, "me"],
+            ],
+            [
+              ["Hub Q: 21% → 9%", 27000, "hi"],
+              ["Switch P: 25% → 18%", 11200, "me"],
+            ],
+          ][S.lk];
+          return `<div class="top"><h1>${t("كاشف تسرب الأرباح", "Profit Leakage Detector")}</h1></div><div class="tabs">${T.map((x, i) => `<button class="btn ${i == S.lk ? "on" : ""}" onclick="S.lk=${i};go()">${x}</button>`).join("")}</div>
+<div class="c"><div class="sc"><table><tr><th>#</th><th>${t("الحالة", "Case")}</th><th>${t("الأثر المالي", "Impact")}</th><th>${t("الثقة", "Confidence")}</th></tr>${D.map((d, i) => `<tr class="cl" onclick="ev('${d[0]}')"><td>${i + 1}</td><td>${d[0]}</td><td class="dn">−${$(d[1])} EGP</td><td>${badge(d[2])}</td></tr>`).join("")}</table></div></div>`;
+        },
+        eda() {
+          return `<div class="top"><h1>${t("الاستكشاف التلقائي (EDA)", "Automated EDA")}</h1></div><div class="g2"><div class="c"><h3>${t("توزيع الهامش", "Margin distribution")}</h3>${bars([4, 9, 18, 26, 19, 11, 5], ["<5", "5", "10", "15", "20", "25", "30+"])}</div><div class="c"><h3>${t("الاتجاه والنقاط الشاذة", "Trend & anomalies")}</h3>${line([310, 330, 345, 360, 250, 380, 402, 398, 421, 440, 455, 480])}<small style="color:var(--er)">● ${t("شذوذ: مايو (−30%)", "Anomaly: May (−30%)")}</small></div></div>
+<div class="g2"><div class="c"><h3>${t("الفرضيات القابلة للاختبار", "Testable hypotheses")}</h3>${[
+            [
+              t("الخصومات خفضت الهامش", "Discounts reduced margin"),
+              "p = 0.003",
+              1,
+            ],
+            [
+              t("الموسم يؤثر على المبيعات", "Seasonality affects sales"),
+              "p = 0.021",
+              1,
+            ],
+            [
+              t("الفرع يؤثر على الهامش", "Branch affects margin"),
+              "p = 0.41",
+              0,
+            ],
+          ]
+            .map(
+              (h) =>
+                `<div class="hy"><b>${h[0]}</b><br><span class="bd ${h[2] ? "hi" : "lo"}">${h[2] ? t("مدعومة", "Supported") : t("مرفوضة", "Rejected")}</span> <small>${h[1]}</small></div>`,
+            )
+            .join("")}</div>
+<div class="c"><h3>${t("لماذا اخترنا هذا الرسم؟", "Why this chart?")}</h3><p>${t("الاتجاه عبر الزمن ← رسم خطي. التوزيع ← هيستوجرام. المقارنة بين الفروع ← أعمدة.", "Trend over time → line chart. Distribution → histogram. Branch comparison → bars.")}</p></div></div>`;
+        },
+        ins() {
+          const I = [
+            [
+              t(
+                "هامش Hub Q هبط 12 نقطة بسبب خصومات",
+                "Hub Q margin fell 12 pts due to discounts",
+              ),
+              95,
+            ],
+            [
+              t(
+                "تكلفة Cable X ارتفعت 18% من المورد A",
+                "Cable X cost rose 18% from Supplier A",
+              ),
+              88,
+            ],
+            [
+              t(
+                "فرع الجيزة أقل ربحية رغم نمو المبيعات",
+                "Giza least profitable despite sales growth",
+              ),
+              76,
+            ],
+            [t("ذروة المبيعات في الربع الرابع", "Sales peak in Q4"), 64],
+            [t("37 فاتورة مكررة محتملة", "37 possible duplicate invoices"), 58],
+          ];
+          return `<div class="top"><h1>${t("الرؤى المرتبة", "Ranked Insights")}</h1></div><div class="c">${I.map((x, i) => `<div class="cl" style="display:flex;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--bd);cursor:pointer" onclick="ev('${x[0]}')"><span class="bd hi" style="font-size:15px">${i + 1}</span><div style="flex:1"><b>${x[0]}</b><div class="bar" style="margin-top:6px"><i style="width:${x[1]}%"></i></div></div><span>${x[1]}</span></div>`).join("")}<small style="color:var(--mu)">${t("اضغط على أي رؤية لفتح الدليل", "Click any insight to open its evidence")}</small></div>`;
+        },
+        rep() {
+          const S4 = [
+            [
+              t("ماذا حدث؟", "What happened?"),
+              t(
+                "ارتفعت الإيرادات 8.4% بينما انخفض الهامش من 13.9% إلى 12.7%.",
+                "Revenue grew 8.4% while margin fell from 13.9% to 12.7%.",
+              ),
+            ],
+            [
+              t("ما الدليل؟", "What is the evidence?"),
+              t(
+                "خصومات Hub Q وتكلفة Cable X. اضغط لعرض الأرقام.",
+                "Hub Q discounts and Cable X cost. Click for numbers.",
+              ),
+            ],
+            [
+              t("التفسيرات المحتملة", "Possible explanations"),
+              t(
+                "تغيّر المزيج نحو منتجات أقل ربحية، وزيادة تكلفة الشراء.",
+                "Mix shift toward lower-margin products, and higher purchase cost.",
+              ),
+            ],
+            [
+              t("ماذا نفحص تاليًا؟", "What to check next?"),
+              t(
+                "عقود الموردين وسياسة الخصم في فرع الجيزة.",
+                "Supplier contracts and Giza discount policy.",
+              ),
+            ],
+          ];
+          return `<div class="top"><h1>${t("التقرير التنفيذي", "Executive Report")}</h1><button class="btn p" onclick="S.l=S.l=='ar'?'en':'ar';go()">${t("Switch to English", "التبديل للعربية")}</button></div>
+<div class="g2"><div class="c">${S4.map((s, i) => `<div class="st cl" onclick="ev('${s[0]}')"><b>${i + 1}. ${s[0]}</b><p style="margin:4px 0">${s[1]}</p></div>`).join("")}</div>
+<div class="c"><h3>${t("تفكيك تغير الهامش (نقاط مئوية)", "Margin change decomposition (pts)")}</h3>${bars([0.4, -0.9, -1.1, 0.3], ["Price", "Volume", "Mix", "Cost"])}<small style="color:var(--mu)">${t("الصياغة من LLM، والأرقام من Python.", "Wording by LLM, numbers by Python.")}</small></div></div>`;
+        },
+        fc() {
+          const T = [
+              t("المبيعات", "Sales"),
+              t("الإيراد", "Revenue"),
+              t("الربح", "Profit"),
+            ],
+            b = [...rev.slice(0, 12)];
+          const f = [480, 492, 505, 518, 530, 545],
+            lo = [...b.map((x) => x * 0.97), ...f.map((x) => x * 0.93)],
+            hi = [...b.map((x) => x * 1.03), ...f.map((x) => x * 1.08)];
+          return `<div class="top"><h1>${t("مختبر التوقعات", "Predictive Business Lab")}</h1></div><div class="tabs">${T.map((x, i) => `<button class="btn ${i == S.fc ? "on" : ""}" onclick="S.fc=${i};go()">${x}</button>`).join("")}</div>
+<div class="g2"><div class="c"><h3>${T[S.fc]} · ${t("6 أشهر قادمة", "next 6 months")}</h3>${line([...b, ...f], null, 520, 170, [lo, hi])}<small style="color:var(--mu)">${t("المنطقة الوردية = النطاق المتوقع 90%", "Pink band = 90% prediction range")}</small></div>
+<div class="c"><h3>${t("الدقة على بيانات الاختبار", "Accuracy on held-out data")}</h3><table><tr><th>${t("النموذج", "Model")}</th><th>MAE</th><th>MAPE</th></tr><tr><td>Naive baseline</td><td>31.2</td><td>7.9%</td></tr><tr><td>Holt-Winters</td><td>19.4</td><td>4.8%</td></tr><tr><td><b>Gradient Boosting ★</b></td><td><b>14.7</b></td><td><b>3.6%</b></td></tr></table><p class="up">${t("أفضل من baseline بنسبة 54%", "54% better than baseline")}</p></div></div>`;
+        },
+        sim() {
+          const P = [
+              [0, 0, 0],
+              [5, 0, 0],
+              [0, 10, 0],
+              [0, 0, 8],
+            ],
+            n = [
+              t("الوضع الحالي", "Baseline"),
+              t("رفع السعر 5%", "Price +5%"),
+              t("خصم 10%", "Discount 10%"),
+              t("زيادة التكلفة 8%", "Cost +8%"),
+            ],
+            c = P[S.sc],
+            p = 100 * (1 + c[0] / 100) * (1 - c[1] / 100),
+            cs = 65 * (1 + c[2] / 100),
+            q = 100 * (1 - c[0] * 0.012 + c[1] * 0.02),
+            pf2 = (p - cs) * q,
+            b = 35 * 100;
+          return `<div class="top"><h1>${t("محاكي السيناريوهات", "Scenario Simulator")}</h1></div><div class="tabs">${n.map((x, i) => `<button class="btn ${i == S.sc ? "on" : ""}" onclick="S.sc=${i};go()">${x}</button>`).join("")}</div>
+<div class="g2"><div class="c"><h3>${t("النتيجة مقابل الوضع الحالي", "Result vs baseline")}</h3>${bars([Math.round(b), Math.round(pf2)], ["Baseline", n[S.sc]], "#5b4bff")}<p>${t("تغير الربح", "Profit change")}: ${dl(+((pf2 / b - 1) * 100).toFixed(1))}</p></div>
+<div class="c"><h3>${t("الافتراضات المعلنة", "Declared assumptions")}</h3><ul style="line-height:2;padding-inline-start:18px"><li>${t("مرونة الطلب السعرية = −1.2", "Price elasticity = −1.2")}</li><li>${t("لا تغير في المصروفات الثابتة", "Fixed costs unchanged")}</li><li>${t("الخصم يزيد الكمية 2% لكل 1%", "Each 1% discount lifts volume 2%")}</li><li>${t("الأساس: متوسط آخر 3 شهور", "Baseline: last 3-month average")}</li></ul></div></div>`;
+        },
+        aud() {
+          const A = [
+            [
+              "10:42",
+              "mostafa",
+              "Manager",
+              "Upload sales_2025.xlsx",
+              "run-118",
+            ],
+            [
+              "10:44",
+              "mostafa",
+              "Manager",
+              "Approve fix: duplicates",
+              "run-118",
+            ],
+            ["10:51", "zain", "Analyst", "Run leakage detector", "run-119"],
+            ["11:07", "admin", "Admin", "Add user omar", "—"],
+            [
+              "11:15",
+              "zain",
+              "Analyst",
+              "Export executive report (AR)",
+              "run-119",
+            ],
+          ];
+          return `<div class="top"><h1>${t("سجل التدقيق", "Audit Trail")}</h1></div><div class="c sc"><table><tr><th>${t("الوقت", "Time")}</th><th>${t("المستخدم", "User")}</th><th>${t("الدور", "Role")}</th><th>${t("الإجراء", "Action")}</th><th>Run</th></tr>${A.map((a) => `<tr>${a.map((x) => `<td>${x}</td>`).join("")}</tr>`).join("")}</table></div>`;
+        },
+        roles() {
+          const R = ["Admin", "Manager", "Analyst"],
+            X = [
+              [t("رفع الملفات", "Upload files"), 1, 1, 1],
+              [t("الموافقة على الإصلاحات", "Approve fixes"), 1, 1, 0],
+              [t("عرض التقارير", "View reports"), 1, 1, 1],
+              [t("المحاكاة", "Run simulations"), 1, 1, 1],
+              [t("إدارة المستخدمين", "Manage users"), 1, 0, 0],
+              [t("سجل التدقيق", "Audit log"), 1, 1, 0],
+            ];
+          return `<div class="top"><h1>${t("المستخدمون والصلاحيات", "Users & Roles")}</h1></div><div class="c sc"><h3>${t("مصفوفة الصلاحيات", "Permission matrix")}</h3><table><tr><th></th>${R.map((r) => `<th>${r}</th>`).join("")}</tr>${X.map((x) => `<tr><td>${x[0]}</td>${[1, 2, 3].map((i) => `<td>${x[i] ? "✅" : "—"}</td>`).join("")}</tr>`).join("")}</table></div>`;
+        },
+        evl() {
+          const E = [
+            ["Precision", 0.92],
+            ["Recall", 0.88],
+            ["F1", 0.9],
+            ["MAPE", 0.036, 1],
+            ["Response", 1.8, 2],
+          ];
+          return `<div class="top"><h1>${t("مقاييس التقييم", "Evaluation Metrics")}</h1></div><div class="g4">${E.map((e) => `<div class="c"><small>${e[0]}</small><b style="font-size:28px;display:block;color:var(--pr)">${e[2] == 2 ? e[1] + "s" : e[2] ? (e[1] * 100).toFixed(1) + "%" : e[1]}</b></div>`).join("")}</div><div class="c"><h3>${t("طريقة القياس", "How measured")}</h3><ul style="line-height:2"><li>${t("كشف التسرب: على بيانات بمشاكل مزروعة", "Leakage: on seeded-problem data")}</li><li>${t("التوقع: MAE/MAPE مقابل baseline", "Forecast: MAE/MAPE vs naive baseline")}</li><li>${t("المحاكاة: إعادة حساب مستقلة", "Simulation: independent recalculation")}</li><li>${t("الأداء: زمن الاستجابة على أحجام معلنة", "Performance: response time on declared sizes")}</li></ul><small style="color:var(--mu)">${t("أرقام تجريبية للتصميم فقط.", "Mock numbers for design only.")}</small></div>`;
+        },
+      };
+      const NV = [
+        ["dash", "📊", "لوحة الإدارة", "Dashboard"],
+        ["upload", "📂", "رفع وربط", "Upload & Mapping"],
+        ["quality", "🧹", "جودة البيانات", "Data Quality"],
+        ["leak", "💧", "تسرب الأرباح", "Profit Leakage"],
+        ["eda", "🔬", "الاستكشاف EDA", "EDA Explorer"],
+        ["ins", "💡", "الرؤى", "AI Insights"],
+        ["rep", "📝", "التقرير التنفيذي", "Executive Report"],
+        ["fc", "📈", "التوقعات", "Forecast Lab"],
+        ["sim", "🎛️", "المحاكي", "Simulator"],
+        ["aud", "🛡️", "سجل التدقيق", "Audit Log"],
+        ["roles", "👥", "الصلاحيات", "Users & Roles"],
+        ["evl", "🎯", "التقييم", "Evaluation"],
+      ];
+      function go() {
+        const el = document.getElementById("app");
+        S.l == "ar" || S.l == "en";
+        document.documentElement.dir = S.l == "ar" ? "rtl" : "ltr";
+        document.documentElement.lang = S.l;
+        el.innerHTML = `<nav><div class="logo">◆ MarginMind AI</div>${NV.map((n) => `<a class="${S.p == n[0] ? "on" : ""}" onclick="S.p='${n[0]}';go();scrollTo(0,0)">${n[1]} ${t(n[2], n[3])}</a>`).join("")}<div style="padding:12px 6px;display:grid;gap:6px"><button class="btn" onclick="S.l=S.l=='ar'?'en':'ar';go()">🌐 ${t("English", "العربية")}</button><button class="btn" onclick="th()">🌓 ${t("الوضع", "Theme")}</button><small style="color:var(--mu)">${t("الدور", "Role")}: ${S.role}</small></div></nav><main>${H[S.p]()}</main>`;
+      }
+      function th() {
+        const r = document.documentElement,
+          d =
+            r.dataset.theme == "dark" ||
+            (!r.dataset.theme &&
+              matchMedia("(prefers-color-scheme:dark)").matches);
+        r.dataset.theme = d ? "light" : "dark";
+      }
+      function login() {
+        document.getElementById("lgn").innerHTML =
+          `<div class="ov"><div class="c lg"><div class="logo" style="font-size:26px">◆ MarginMind AI</div><p style="color:var(--mu)">${t("تسجيل الدخول (نموذج تصميم)", "Sign in (design mock)")}</p><input style="width:100%;padding:9px;border:1px solid var(--bd);border-radius:10px;background:var(--card);color:var(--tx)" placeholder="email@company.com"><p>${t("ادخل بدور:", "Enter as:")}</p>${["Admin", "Manager", "Analyst"].map((r) => `<button class="btn p" onclick="S.role='${r}';document.getElementById('lgn').innerHTML='';go()">${r}</button>`).join("")}<button class="btn" onclick="S.l=S.l=='ar'?'en':'ar';login()">🌐 ${t("English", "العربية")}</button></div></div>`;
+      }
+      S.role = "Manager";
+      go();
+      login();
+    </script>
+  </body>
+</html>
